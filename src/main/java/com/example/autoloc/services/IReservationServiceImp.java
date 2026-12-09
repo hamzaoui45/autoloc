@@ -35,4 +35,10 @@ public class IReservationServiceImp implements IReservationService{
         reservationRepository.deleteById(idReservation);
 
     }
+
+    // ===== Atelier JPQL =====
+    @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepository.getReservationsByClient(idClient);
+    }
 }

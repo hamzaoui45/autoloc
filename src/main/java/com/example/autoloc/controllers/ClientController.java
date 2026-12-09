@@ -1,41 +1,61 @@
 package com.example.autoloc.controllers;
 
-import com.example.autoloc.entities.Client;
+import com.example.autoloc.dto.ClientRequestDto;
+import com.example.autoloc.dto.ClientResponseDto;
 import com.example.autoloc.services.IClientService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/client")
+@RequestMapping("/api/clients")
 public class ClientController {
 
     private final IClientService clientService;
 
+    // POST http://localhost:8081/api/clients
+    // @Valid : verifie les contraintes du DTO (nom et prenom obligatoires)
     @PostMapping
-    public Client ajouterClient(@RequestBody Client client) {
-        return clientService.ajouterClient(client);
+    public ResponseEntity<ClientResponseDto> ajouterClient(@Valid @RequestBody ClientRequestDto clientRequestDto) {
+        ClientResponseDto clientCree = clientService.ajouterClient(clientRequestDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(clientCree);
     }
 
-    @PutMapping
-    public Client modifierClient(@RequestBody Client client) {
-        return clientService.modifierClient(client);
+    // GET http://localhost:8081/api/clients/1
+    @GetMapping("/{id}")
+    public ClientResponseDto consulterClientById(@PathVariable("id") Long id) {
+        return clientService.consulterClientById(id);
     }
 
+    // GET http://localhost:8081/api/clients
     @GetMapping
-    public List<Client> consulterClients() {
+    public List<ClientResponseDto> consulterClients() {
         return clientService.consulterClients();
     }
 
-    @GetMapping("/getById/{idClient}")
-    public Client getByIdClient(@PathVariable("idClient") Long idClient) {
-        return clientService.consulterClientById(idClient);
+    // PUT http://localhost:8081/api/clients/1
+    @PutMapping("/{id}")
+    public ClientResponseDto modifierClient(@PathVariable("id") Long id,
+                                            @Valid @RequestBody ClientRequestDto clientRequestDto) {
+        return clientService.modifierClient(id, clientRequestDto);
     }
 
-    @DeleteMapping("/delete/{idClient}")
-    public void deleteClient(@PathVariable("idClient") Long idClient) {
-        clientService.supprimerClient(idClient);
+    // DELETE http://localhost:8081/api/clients/1
+    @DeleteMapping("/{id}")
+    public void supprimerClient(@PathVariable("id") Long id) {
+        clientService.supprimerClient(id);
+    }
+
+    // ===== Atelier JPQL =====
+
+    // GET http://localhost:8081/api/clients/countReservations
+    @GetMapping("/countReservations")
+    public List<Object[]> countReservationsByClient() {
+        return clientService.countReservationsByClient();
     }
 }
