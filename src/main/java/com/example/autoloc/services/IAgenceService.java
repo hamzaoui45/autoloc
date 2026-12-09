@@ -12,4 +12,13 @@ public interface IAgenceService {
     void supprimerAgence(Long idAgence);
 
     Agence ajouterAgenceEtAffecterVehicules(Agence agence);
+
+    // Atelier Keywords - Partie I
+    List<Agence> rechercherParVille(String ville);
+
+    // Spring Scheduler
+    void suivreNombreAgences();
+
+    // Atelier JPQL
+    List<Object[]> countVehiculesByAgence();
 }

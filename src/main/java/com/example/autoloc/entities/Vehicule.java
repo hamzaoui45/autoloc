@@ -17,7 +17,7 @@ import java.util.Set;
 @AllArgsConstructor
 public class Vehicule {
     @ManyToMany
-    Set<Equipement> Equipements;
+    Set<Equipement>Equipements;
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Agence agence;

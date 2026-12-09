@@ -29,13 +29,16 @@ public class Client {
     @Column(nullable = false, length = 50)
     private String prenom;
 
-    @Column(nullable = false, unique = true, length = 100)
+    // Facultatif (Scenario 1) : la colonne accepte NULL
+    @Column(unique = true, length = 100)
     private String email;
 
-    @Column(nullable = false, length = 20)
+    // Facultatif (Scenario 1)
+    @Column(length = 20)
     private String telephone;
 
-    @Column(nullable = false, unique = true, length = 30)
+    // Pas fourni par ClientRequestDto : la colonne accepte NULL
+    @Column(unique = true, length = 30)
     private String numPermis;
 
     @Column(nullable = false)
